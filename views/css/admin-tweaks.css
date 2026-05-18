@@ -1,0 +1,42 @@
+/* === Zeyvro Admin Tweaks v1.0.0 === */
+
+/* 1) Badge rojo "1" del módulo psxdesign en menú lateral
+      (confirmado en DevTools sobre dev.zeyvro.com/admin-prueba/) */
+.psxdesign-notification {
+    display: none !important;
+}
+
+/* 2) Widget azul "Inicie sesión para recibir notificaciones del módulo".
+      Vive dentro de un iframe cross-origin de mbo.prestashop.com
+      (#/dashboard/tips-and-updates). Ocultamos el iframe y, defensivamente,
+      cualquier contenedor cuyo id/clase contenga "tipsandupdates". */
+iframe[src*="mbo.prestashop.com"][src*="tips-and-updates"],
+iframe[src*="mbo.prestashop.com"][src*="dashboard"] {
+    display: none !important;
+}
+[id*="tipsandupdates" i],
+[class*="tipsandupdates" i],
+[id*="tips-and-updates" i],
+[class*="tips-and-updates" i] {
+    display: none !important;
+}
+
+/* === v1.1.0: contador de chars en metas === */
+.sb-meta-counter {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.sb-meta-counter--ok    { color: #5cb85c; }
+.sb-meta-counter--warn  { color: #e67e22; }
+.sb-meta-counter--over  { color: #d9534f; }
+
+/* === v1.1.1: ocultar contador nativo de PS en metas === */
+/* PS muestra "chars restantes hasta maxlength BD" (128/512), inútil para SEO.
+   Mantenemos solo el nuestro con objetivo 60/160 y colores.
+   Selector confirmado en DevTools sobre form V2 de producto en Zeyvro PROD. */
+.js-text-with-length-counter .input-group-append {
+    display: none !important;
+}

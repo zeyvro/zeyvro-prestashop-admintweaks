@@ -1,18 +1,18 @@
-# Zeyvro Admin Tweaks
+# zeyvro_admintweaks
 
-**Remove noisy backoffice notices in PrestaShop**
+Módulo PrestaShop 8 de uso interno Zeyvro. Tweaks visuales en backoffice (CSS-only):
 
-PrestaShop 8 module by [Zeyvro](https://zeyvro.com).
+1. Oculta el badge rojo "1" del menú lateral "Diseño" (`.psxdesign-notification`).
+2. Oculta el widget azul "Inicie sesión para recibir notificaciones del módulo" (iframe `mbo.prestashop.com/#/dashboard/tips-and-updates`).
 
-## Installation
+## Instalación
+BO → Módulos → Subir un módulo → arrastrar el zip → Instalar.
 
-Download the ZIP from the [releases page](https://github.com/zeyvro/zeyvro-prestashop-admintweaks/releases) and install via PrestaShop backoffice → Modules → Upload a module.
+## Desinstalación
+BO → Módulos → buscar "Zeyvro — Admin Tweaks" → Desinstalar. Sin tablas, sin huérfanos.
 
-## Requirements
+## Compatibilidad
+PrestaShop 8.0 – 8.x.
 
-- PrestaShop 8.x
-- PHP 8.1+
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+## Uso interno
+No pensado para distribución pública.
