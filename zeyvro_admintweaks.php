@@ -3,13 +3,13 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class ZeyvroAdmintweaks extends Module
+class Zeyvro_Admintweaks extends Module
 {
     public function __construct()
     {
         $this->name = 'zeyvro_admintweaks';
         $this->tab = 'administration';
-        $this->version = '1.1.1';
+        $this->version = '1.1.2';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '8.99.99'];

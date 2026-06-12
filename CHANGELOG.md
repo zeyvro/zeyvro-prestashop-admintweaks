@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2 — 2026-06-12
+- fix: class naming PS8 coreLoadModule — el módulo no instalaba en PS8 (exit 255, `get_parent_class(): bool` en `ModuleRepository.php:252`). Clase principal renombrada `ZeyvroAdmintweaks` → `Zeyvro_Admintweaks`: PS8 hace `class_exists()` con el nombre literal del módulo, y al llevar el name underscore la clase debe llevarlo también (patrón oficial `Ps_Emailsubscription`).
+
 ## 1.1.1 — 2026-05-04
 - Oculta contador nativo de PrestaShop en campos meta del form V2 de productos (`.js-text-with-length-counter .input-group-append`). Su límite era el `maxlength` de BD (128/512), no el SEO (60/160). Eliminado para no duplicar y evitar confusión.
 - Sin cambios en JS ni en PHP de lógica.
