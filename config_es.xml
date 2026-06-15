@@ -2,7 +2,7 @@
 <module>
     <name>zeyvro_admintweaks</name>
     <displayName><![CDATA[Zeyvro &mdash; Admin Tweaks]]></displayName>
-    <version><![CDATA[1.1.2]]></version>
+    <version><![CDATA[1.1.3]]></version>
     <description><![CDATA[Oculta avisos ruidosos en backoffice (PrestaShop Tips &amp; Updates + badge psxdesign).]]></description>
     <author><![CDATA[Zeyvro]]></author>
     <tab><![CDATA[administration]]></tab>
