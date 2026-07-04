@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.4 — 2026-07-04
+- fix: Compat PS9: ps_versions_compliancy max 9.99.99 (antes 8.99.99, no cubría 9.x).
+- fix: declarada ZV_LICENSE_TYPE = 'free' (faltaba; bloqueaba build-module-zip.py estándar, fail-closed §trampas).
+- fix: primer paso por la puerta verify-module-build.py (nunca corrida antes en este módulo) — 7 hallazgos corregidos:
+  - index.php y .htaccess en la raíz del módulo (faltaban).
+  - Cabecera @license MIT en classes/index.php, views/css/admin-tweaks.css y views/js/meta-counter.js.
+  - config.xml <description> sincronizada con $this->description (drift ES vs EN).
+  - classes/ZeyvroModuleTrait.php: ->active asignado como bool true (antes int 1) en los 3 Tab.
+  - classes/ZeyvroModuleTrait.php: clearAllCaches() ya no llama opcache_reset()/generateIndex() — bloqueaban el pool FPM en request HTTP (mismo patrón que el incidente de zeyvro_insights 2026-07-02); install() ya no llama clearAllCaches() síncronamente.
+  - translations/es.php añadido (ausente; paridad md5 de las 3 cadenas l()).
+
 ## 1.1.3 — 2026-06-15
 
 ### Añadido

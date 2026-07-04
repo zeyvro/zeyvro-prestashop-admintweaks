@@ -13,6 +13,7 @@ class Zeyvro_Admintweaks extends Module
     const ZV_TAB_NAME    = '';
     const ZV_TAB_ICON    = '';
     const ZV_ADS_VARIANT = 'free';
+    const ZV_LICENSE_TYPE = 'free';
     const ZV_SCHEMA_TABV = 'A';
     const ZV_SCHEMA_KEY  = 'ZEYVROADMINTWEAKS_TABV';
 
@@ -20,10 +21,10 @@ class Zeyvro_Admintweaks extends Module
     {
         $this->name = 'zeyvro_admintweaks';
         $this->tab = 'administration';
-        $this->version = '1.1.3';
+        $this->version = '1.1.4';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
-        $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '8.99.99'];
+        $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
         $this->bootstrap = true;
 
         parent::__construct();
@@ -40,12 +41,11 @@ class Zeyvro_Admintweaks extends Module
 
     public function install(): bool
     {
-        $ok = parent::install()
+        // clearAllCaches() eliminado del install (2026-07-02): ejecutarlo
+        // síncronamente durante la request HTTP del BO satura el pool FPM
+        // (incidente zeyvro_insights, patrón ZeyvroInsightsTrait::installBase()).
+        return parent::install()
             && $this->registerHook('actionAdminControllerSetMedia');
-        if ($ok) {
-            $this->clearAllCaches();
-        }
-        return $ok;
     }
 
     public function uninstall(): bool
