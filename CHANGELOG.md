@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5 — 2026-07-04
+
+### Cambiado
+- **Tanda Trait Fase B4 — canon FULL unificado:** `classes/ZeyvroModuleTrait.php` reemplazado por copia VERBATIM del canon `_shared/ZeyvroModuleTrait.php` (sha256 `1c0a27c234f7e82f012f83fc8a98d62f0189626e17df87c181ee35ba12a59119`), pasando de MEDIA (banner estático sin i18n) a FULL (feed remoto + caché 12h + i18n). Sin cambio de comportamiento en `installBase()`/`uninstallBase()`/`ensureTabs()` (módulo sin BO controller, `ZV_TAB_CLASS=''`).
+- `translations/es.php`: añadidas las 2 claves del banner genérico heredado del canon.
+
 ## 1.1.4 — 2026-07-04
 - fix: Compat PS9: ps_versions_compliancy max 9.99.99 (antes 8.99.99, no cubría 9.x).
 - fix: declarada ZV_LICENSE_TYPE = 'free' (faltaba; bloqueaba build-module-zip.py estándar, fail-closed §trampas).
