@@ -1,4 +1,11 @@
 <?php
+/**
+ * Zeyvro PrestaShop Module
+ *
+ * @author    Zeyvro <admin@zeyvro.com>
+ * @copyright 2026 Zeyvro
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ */
 if (!defined('_PS_VERSION_')) {
     exit;
 }
@@ -9,13 +16,13 @@ class Zeyvro_Admintweaks extends Module
 {
     use ZeyvroModuleTrait;
 
-    const ZV_TAB_CLASS   = '';
-    const ZV_TAB_NAME    = '';
-    const ZV_TAB_ICON    = '';
-    const ZV_ADS_VARIANT = 'free';
-    const ZV_LICENSE_TYPE = 'free';
-    const ZV_SCHEMA_TABV = 'A';
-    const ZV_SCHEMA_KEY  = 'ZEYVROADMINTWEAKS_TABV';
+    public const ZV_TAB_CLASS = '';
+    public const ZV_TAB_NAME = '';
+    public const ZV_TAB_ICON = '';
+    public const ZV_ADS_VARIANT = 'free';
+    public const ZV_LICENSE_TYPE = 'free';
+    public const ZV_SCHEMA_TABV = 'A';
+    public const ZV_SCHEMA_KEY = 'ZEYVROADMINTWEAKS_TABV';
 
     public function __construct()
     {
@@ -99,6 +106,7 @@ class Zeyvro_Admintweaks extends Module
                 usort($scripts, function ($a, $b) {
                     $va = preg_replace('/.*upgrade-(.+)\.php$/', '$1', $a);
                     $vb = preg_replace('/.*upgrade-(.+)\.php$/', '$1', $b);
+
                     return version_compare($va, $vb);
                 });
                 foreach ($scripts as $script) {
@@ -111,6 +119,7 @@ class Zeyvro_Admintweaks extends Module
                                 'zeyvro_admintweaks: upgrade script ' . $sv . ' failed',
                                 3, null, 'zeyvro_admintweaks', 0, true
                             );
+
                             return;
                         }
                     }
@@ -122,7 +131,7 @@ class Zeyvro_Admintweaks extends Module
                  WHERE `name` = "zeyvro_admintweaks"'
             );
             $this->clearAllCaches();
-        } catch (\Throwable $t) {
+        } catch (Throwable $t) {
             PrestaShopLogger::addLog(
                 'zeyvro_admintweaks auto-upgrade error: ' . $t->getMessage(),
                 3, null, 'zeyvro_admintweaks', 0, true
