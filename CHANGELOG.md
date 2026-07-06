@@ -7,6 +7,9 @@
 - `.php-cs-fixer.dist.php`: config simplificada a la clase oficial `PrestaShop\CodingStandards\CsFixer\Config` con un único override (`blank_line_after_opening_tag => false`); ya no excluye el trait del Finder (el canon nuevo ya está en formato oficial, cs-fixer no lo re-modifica).
 - Sin cambios de comportamiento ni de base de datos. Pendiente de que el Validator oficial confirme 9/9 antes de publicar esta versión.
 
+### Fixed
+- **Requirements (hallazgo Validator oficial, run 3744718, 8/9):** `$this->displayName` en `zeyvro_admintweaks.php` no coincidía con `<displayName>` de `config.xml`/`config_es.xml` ("Zeyvro Admin Tweaks" vs "Zeyvro — Admin Tweaks"). Unificado quitando el em-dash de `config.xml`/`config_es.xml` → "Zeyvro Admin Tweaks" en los 3 sitios (evita tocar el string fuente de `$this->l()` y romper la clave i18n existente). Sin bump de versión (misma iteración 1.1.6).
+
 ## 1.1.5 — 2026-07-04
 
 ### Cambiado
