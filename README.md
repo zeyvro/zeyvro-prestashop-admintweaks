@@ -30,7 +30,8 @@ No pensado para distribución pública.
 - En cada carga del backoffice (`hookActionAdminControllerSetMedia`) inyecta **un CSS y un JS**: `addCSS('views/css/admin-tweaks.css')` y `addJS('views/js/meta-counter.js')` (lineas 69-70).
 - El CSS oculta con `display:none !important`: el badge `.psxdesign-notification`, los iframes de `mbo.prestashop.com` (*tips-and-updates* y *dashboard*), y cualquier elemento cuyo `id` o `class` contenga `tipsandupdates` o `tips-and-updates`.
 - El CSS tambien oculta el contador nativo de PrestaShop (`.js-text-with-length-counter .input-group-append`) y estiliza `.sb-meta-counter` en tres estados: `--ok` (#5cb85c), `--warn` (#e67e22), `--over` (#d9534f).
-- **Solapamiento medido:** al cargar `meta-counter.js` y estilizar `.sb-meta-counter`, este modulo **duplica la funcion de `zeyvro_metacounter`**. Con los dos instalados, el contador SEO se inyecta dos veces.
+- **Solapamiento medido con `zeyvro_metacounter`:** los dos cargan un `meta-counter.js` con **los mismos umbrales, 60 y 160** (medido con `grep -on`: lineas 8-9 aqui, 11-12 en metacounter). Con ambos instalados el contador SEO se inyecta dos veces.
+- **Pero no son el mismo fichero.** El `diff` completo da 5 diferencias: cabecera de licencia, idioma de los comentarios (ES aqui, EN alli), prefijo `sb-` frente a `zv-` (`sb` = SensaBien, origen del fichero) y, sobre todo, **el texto que pinta**: aqui `'Te quedan N (objetivo 60)'`, en metacounter `'SEO: 42 / 60'`.
 
 ### Hooks
 
@@ -45,6 +46,10 @@ No pensado para distribución pública.
 | `ZEYVROADMINTWEAKS_VERSION` | version instalada; la lee `runAutoUpgrade()` para decidir si aplica los scripts de `upgrade/` |
 | `ZEYVRO_PROMO_FEED_CACHE` | cache del feed de cards promocionales Zeyvro (la pone el trait compartido) |
 | `ZEYVRO_PROMO_FEED_TS` | timestamp de ese cache (trait compartido) |
+
+### Tablas de base de datos
+
+- `No crea tablas **propias**. Buscado en las 4 rutas (`sql/`, fichero principal, `controllers/`, `classes/`) con 8 patrones distintos: 0 tablas del modulo. Las unicas tablas que aparecen son las del nucleo de PrestaShop `access` y `authorization_role`, referenciadas por `classes/ZeyvroModuleTrait.php:208` (`zvCreateTabRoles()`), no por este modulo.`
 
 ### Compatibilidad, licencia y motor de licencia
 
@@ -62,7 +67,7 @@ No pensado para distribución pública.
 ### Estructura relevante
 
 - `views/css/admin-tweaks.css` (1.594 B) - todas las reglas del modulo
-- `views/js/meta-counter.js` (2.881 B) - **copia casi identica** del JS de `zeyvro_metacounter` (2.883 B, md5 distinto)
+- `views/js/meta-counter.js` (2.881 B) - variante del JS de `zeyvro_metacounter` (2.883 B)
 - `upgrade/` - scripts 1.1.0, 1.1.1, 1.1.3, 1.1.5, 1.1.6
 
 ### Afirmaciones que el código SÍ respalda
@@ -72,12 +77,12 @@ No pensado para distribución pública.
 - Oculta el badge rojo del menu Diseno (`.psxdesign-notification`) - selector literal en el CSS.
 - Oculta el widget MBO *Tips & Updates* (iframe de `mbo.prestashop.com`).
 - Anade un contador SEO en el backoffice - **si, aunque el README anterior decia 'CSS-only'**.
-- No crea tablas de base de datos: 0 usos de `_DB_PREFIX_`.
+- Los umbrales del contador son **60 para `meta_title` y 160 para `meta_description`** (medido en el JS, lineas 8-9).
+- El contador muestra el texto `'Te quedan N (objetivo 60)'`, con prefijo de clase `sb-meta-counter`.
+- No crea tablas propias de base de datos (buscado en `sql/`, fichero principal, `controllers/` y `classes/`).
 - No lleva motor de licencia: `ZV_LICENSE_TYPE='free'`, sin `LICENSE_ENABLED`, sin llamadas a LemonSqueezy.
-- Declara compatibilidad PS 8.0.0 -> 9.99.99 (declaracion, no prueba de ejecucion).
 
 ### No deducible del código
 
-- Si los objetivos 60/160 del contador coinciden con los de `zeyvro_metacounter`: habria que diffear los dos JS, que tienen md5 distinto y 2 B de diferencia.
-- Si el solapamiento con `zeyvro_metacounter` es intencionado o un copy-paste.
+- Si el solapamiento con `zeyvro_metacounter` es intencionado o un copy-paste heredado de SensaBien (el prefijo `sb-` apunta a lo segundo, pero el codigo no lo dice).
 <!-- ZV-FICHA-MEDIDA:FIN -->
