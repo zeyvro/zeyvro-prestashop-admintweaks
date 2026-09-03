@@ -31,7 +31,7 @@ No pensado para distribución pública.
 - El CSS oculta con `display:none !important`: el badge `.psxdesign-notification`, los iframes de `mbo.prestashop.com` (*tips-and-updates* y *dashboard*), y cualquier elemento cuyo `id` o `class` contenga `tipsandupdates` o `tips-and-updates`.
 - El CSS tambien oculta el contador nativo de PrestaShop (`.js-text-with-length-counter .input-group-append`) y estiliza `.sb-meta-counter` en tres estados: `--ok` (#5cb85c), `--warn` (#e67e22), `--over` (#d9534f).
 - **Solapamiento medido con `zeyvro_metacounter`:** los dos cargan un `meta-counter.js` con **los mismos umbrales, 60 y 160** (medido con `grep -on`: lineas 8-9 aqui, 11-12 en metacounter). Con ambos instalados el contador SEO se inyecta dos veces.
-- **Pero no son el mismo fichero.** El `diff` completo da 5 diferencias: cabecera de licencia, idioma de los comentarios (ES aqui, EN alli), prefijo `sb-` frente a `zv-` (`sb` = SensaBien, origen del fichero) y, sobre todo, **el texto que pinta**: aqui `'Te quedan N (objetivo 60)'`, en metacounter `'SEO: 42 / 60'`.
+- **Pero no son el mismo fichero.** El `diff` completo da **5 tipos de diferencia repartidos en 10 hunks**: cabecera de licencia, idioma de los comentarios (ES aqui, EN alli), prefijo `sb-` frente a `zv-` (`sb` = SensaBien, origen del fichero) y, sobre todo, **el texto que pinta**: aqui `'Te quedan N (objetivo 60)'`, en metacounter `'SEO: 42 / 60'`.
 
 ### Hooks
 
