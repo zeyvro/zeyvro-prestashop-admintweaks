@@ -28,7 +28,7 @@ class Zeyvro_Admintweaks extends Module
     {
         $this->name = 'zeyvro_admintweaks';
         $this->tab = 'administration';
-        $this->version = '1.1.7';
+        $this->version = '1.1.8';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -125,7 +125,7 @@ class Zeyvro_Admintweaks extends Module
                         if (function_exists($fn) && !$fn($this)) {
                             PrestaShopLogger::addLog(
                                 'zeyvro_admintweaks: upgrade script ' . $sv . ' failed',
-                                3, null, 'zeyvro_admintweaks', 0, true
+                                3, null, 'zeyvroadmintweaks', 0, true
                             );
 
                             return;
@@ -142,7 +142,7 @@ class Zeyvro_Admintweaks extends Module
         } catch (Throwable $t) {
             PrestaShopLogger::addLog(
                 'zeyvro_admintweaks auto-upgrade error: ' . $t->getMessage(),
-                3, null, 'zeyvro_admintweaks', 0, true
+                3, null, 'zeyvroadmintweaks', 0, true
             );
         }
     }

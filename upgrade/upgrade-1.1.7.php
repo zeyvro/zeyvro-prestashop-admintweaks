@@ -42,7 +42,7 @@ function upgrade_module_1_1_7($module)
         if (!$ok) {
             PrestaShopLogger::addLog(
                 'zeyvro_admintweaks upgrade 1.1.7: OPcache not invalidated, the server may still serve the old code',
-                2, null, 'zeyvro_admintweaks', 0, true
+                2, null, 'zeyvroadmintweaks', 0, true
             );
         }
     }
