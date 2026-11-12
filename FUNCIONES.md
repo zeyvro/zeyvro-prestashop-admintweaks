@@ -1,7 +1,7 @@
 # FUNCIONES — zeyvro_admintweaks 1.1.8
 
 - Fecha: 2026-11-12 (Code, prompt SEOADM, a petición de Alex).
-- Medido en: `main` de este repo (`b7b57e1`), leyendo cada fichero del módulo en disco. El ZIP de la 1.1.8 (`C:\Dev\releases\zeyvro_admintweaks\1.1.8\`) y su comparación fichero a fichero con este código: **pendiente** (la hace el ship-gate; si algo cambia, se corrige esta tabla).
+- Medido en: `main` de este repo (código de `b7b57e1`), leyendo cada fichero del módulo en disco. ZIP de la 1.1.8: `C:\Dev\releases\zeyvro_admintweaks\1.1.8\zeyvro_admintweaks-1.1.8.zip`, sha256 `333b3469306a1f5e5deab885337629ce1122a9187f2a37571387be0a1d247f75` (ship-gate del 2026-11-12). Sobre ese ZIP: `verify-module-build` en verde (52 comprobaciones), PHPStan 1.12.33 nivel 5 contra el núcleo real en verde (PS 8.2.6, 9.1.3 y 9.2.0), `test-module` correcto en 3 versiones de PrestaShop y prueba de upgrade 1.1.6 → 1.1.8 correcta en 6 entornos (informe `bridge/responses/20261112_162412_smoke_zeyvro_admintweaks.md`; en PS 9.1 y 9.2 la subida responde `status=False` por el guard de la gestión de módulos y la BD acaba en 1.1.8: aviso, no fallo). La comparación fichero a fichero del ZIP con esta tabla **no se hizo**. **Sin GO de ship-gate**: falta el run del Validator oficial (puerta 3) y las casillas del checklist sin resolver.
 - Líneas: `fichero:inicio-fin`. Sin fichero = `zeyvro_admintweaks.php`.
 - Qué es: un módulo gratuito de back office (`ZV_LICENSE_TYPE = 'free'`, :23; MIT) sin pantalla de ajustes (`config.xml:10` `is_configurable 0`; no hay `getContent`), sin tablas propias y sin motor de licencia. Hace dos cosas: **oculta** avisos del back office y **añade** un contador de caracteres SEO bajo los campos `meta_title` y `meta_description`.
 
