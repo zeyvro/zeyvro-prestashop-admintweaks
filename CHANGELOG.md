@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.9 - 2026-11-13
+
+### Cambiado (ES)
+- Compatibilidad declarada (`ps_versions_compliancy`): máximo `9.2.0`, la versión más alta de PrestaShop que Zeyvro prueba, en lugar de `9.99.99`. El mínimo sigue en `8.0.0`.
+- Sin cambios de comportamiento ni de base de datos. `upgrade/upgrade-1.1.9.php` no cambia esquema ni configuración.
+
+### Changed (EN)
+- Declared compatibility (`ps_versions_compliancy`): maximum `9.2.0`, the highest PrestaShop version Zeyvro tests, instead of `9.99.99`. The minimum stays at `8.0.0`.
+- No behaviour or database changes. `upgrade/upgrade-1.1.9.php` changes no schema or configuration.
+
 ## 1.1.8 - 2026-11-03
 
 ### Corregido (ES)

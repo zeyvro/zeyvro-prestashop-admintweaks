@@ -55,7 +55,7 @@ No pensado para distribución pública.
 
 | Dato | Valor medido |
 |---|---|
-| `ps_versions_compliancy` | `'min' => '8.0.0', 'max' => '9.99.99'` |
+| `ps_versions_compliancy` | `'min' => '8.0.0', 'max' => '9.2.0'` |
 | Licencia | MIT (`@license https://opensource.org/licenses/MIT`), fichero `LICENSE` presente |
 | `ZV_LICENSE_TYPE` | `'free'` |
 | `LICENSE_ENABLED` | no declarada |
