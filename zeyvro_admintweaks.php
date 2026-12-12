@@ -11,6 +11,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once __DIR__ . '/classes/ZeyvroModuleTrait.php';
+require_once __DIR__ . '/classes/ZeyvroPhoneHome.php';
 
 class Zeyvro_Admintweaks extends Module
 {
@@ -28,7 +29,7 @@ class Zeyvro_Admintweaks extends Module
     {
         $this->name = 'zeyvro_admintweaks';
         $this->tab = 'administration';
-        $this->version = '1.1.10';
+        $this->version = '1.1.11';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -51,8 +52,14 @@ class Zeyvro_Admintweaks extends Module
         // clearAllCaches() eliminado del install (2026-07-02): ejecutarlo
         // síncronamente durante la request HTTP del BO satura el pool FPM
         // (incidente zeyvro_insights, patrón ZeyvroInsightsTrait::installBase()).
-        return parent::install()
+        $ok = parent::install()
             && $this->registerHook('actionAdminControllerSetMedia');
+        if ($ok) {
+            // lista 1 (#670): aviso con dominio y versiones; nunca hace fallar la instalación.
+            (new ZeyvroPhoneHome($this, $this->context))->sendInstallNotice('install');
+        }
+
+        return $ok;
     }
 
     public function uninstall(): bool
