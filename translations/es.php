@@ -34,3 +34,4 @@ $_MODULE['<{zeyvro_admintweaks}prestashop>zeyvrophonehome_770f9b5ef438480e6bc9f2
 $_MODULE['<{zeyvro_admintweaks}prestashop>zeyvrophonehome_56c34c6410dd45c5cec44149ad0ce037'] = 'Política de privacidad';
 $_MODULE['<{zeyvro_admintweaks}prestashop>zeyvrophonehome_a1a795224c56b91d14675ecd76219734'] = 'Suscrito con:';
 $_MODULE['<{zeyvro_admintweaks}prestashop>zeyvrophonehome_c9cc8cce247e49bae79f15173ce97354'] = 'Guardar';
+$_MODULE['<{zeyvro_admintweaks}prestashop>zeyvro_admintweaks_dc1010b4f4cdcf41e92e8da4bc20cb36'] = 'Admin Tweaks funciona sin configuración: solo oculta los avisos ruidosos del backoffice.';
