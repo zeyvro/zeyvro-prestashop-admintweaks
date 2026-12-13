@@ -1,4 +1,4 @@
-# zeyvro_admintweaks
+# Zeyvro Admin Tweaks - Free module to hide noisy backoffice notices in PrestaShop 8 & 9
 
 Módulo PrestaShop 8 de uso interno Zeyvro. Tweaks visuales en backoffice (CSS-only):
 
