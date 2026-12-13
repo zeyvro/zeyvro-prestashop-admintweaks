@@ -29,7 +29,7 @@ class Zeyvro_Admintweaks extends Module
     {
         $this->name = 'zeyvro_admintweaks';
         $this->tab = 'administration';
-        $this->version = '1.1.11';
+        $this->version = '1.2.0';
         $this->author = 'Zeyvro';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.1'];
@@ -65,6 +65,28 @@ class Zeyvro_Admintweaks extends Module
     public function uninstall(): bool
     {
         return parent::uninstall();
+    }
+
+    /**
+     * v1.2.0 — pantalla de ajustes: aviso de instalacion de Zeyvro (lista 2, consentimiento) y
+     * panel de publicidad dinamica de Zeyvro (modulo gratis). El modulo no tiene mas opciones.
+     */
+    public function getContent(): string
+    {
+        $phoneHome = new ZeyvroPhoneHome($this, $this->context);
+        $res = $phoneHome->process(true);
+        $output = '';
+        foreach ($res['confirmations'] as $msg) {
+            $output .= $this->displayConfirmation($msg);
+        }
+        foreach ($res['errors'] as $msg) {
+            $output .= $this->displayError($msg);
+        }
+        $output .= $this->displayConfirmation(
+            $this->l('Admin Tweaks works with no configuration: it just hides the noisy backoffice notices.')
+        );
+
+        return $output . $phoneHome->render() . $this->renderZeyvroAds();
     }
 
     public function hookActionAdminControllerSetMedia(array $params = []): void
